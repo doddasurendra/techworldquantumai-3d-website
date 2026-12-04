@@ -13,6 +13,7 @@ import {
 import { COMPANY_INFO } from '../data/companyData';
 import { submitInquiry, type InquiryType } from '../lib/firebase';
 import { QuantumProcessor3D } from '../components/three/QuantumProcessor3D';
+import { BrandLogo } from '../components/ui/BrandLogo';
 import { PageHero, Reveal } from '../components/ui/SectionComponents';
 
 const INQUIRY_TYPES: InquiryType[] = [
@@ -103,11 +104,15 @@ export function ContactPage() {
           {/* Verified Corporate Contact Details */}
           <Reveal className="lg:col-span-5 space-y-6">
             <div className="glass-panel rounded-3xl p-7 space-y-6">
-              <div>
-                <div className="text-xs font-mono uppercase tracking-wider text-cyan-300">Direct Channels</div>
-                <h2 className="font-display text-2xl font-bold text-white mt-1">
-                  TechworldQuantumAI Corporate Desk
-                </h2>
+              <div className="flex items-center gap-4 pb-4 border-b border-slate-800/80">
+                <BrandLogo size="lg" showText={false} />
+                <div>
+                  <div className="text-xs font-mono uppercase tracking-wider text-cyan-300">Direct Channels</div>
+                  <h2 className="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
+                    TechworldQuantumAI Corporate Desk
+                  </h2>
+                  <p className="text-xs text-slate-400 mt-0.5">Tomorrow&apos;s Technology</p>
+                </div>
               </div>
 
               <div className="space-y-4">

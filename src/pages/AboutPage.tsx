@@ -7,6 +7,7 @@ import {
   VERIFIED_TEAM,
 } from '../data/companyData';
 import { QuantumProcessor3D } from '../components/three/QuantumProcessor3D';
+import { BrandLogo } from '../components/ui/BrandLogo';
 import { CtaBanner, PageHero, Reveal, SectionHeader } from '../components/ui/SectionComponents';
 
 export function AboutPage() {
@@ -14,8 +15,8 @@ export function AboutPage() {
     <div>
       <PageHero
         eyebrow="Corporate Profile"
-        title="Engineering the Convergence of Quantum Computing & Artificial Intelligence"
-        subtitle="TechworldQuantumAI is an advanced technology and R&D engineering company focused on Quantum Computing, Artificial Intelligence, Hardware Simulation, and their combinational enterprise applications."
+        title="Engineering the Convergence of Quantum Computing, AI & Telecommunications"
+        subtitle="TechworldQuantumAI is an advanced technology and R&D engineering company focused on Quantum Computing, Artificial Intelligence, Telecommunications Network Optimization, Hardware Simulation, and enterprise solutions."
         rightContent={<QuantumProcessor3D activeLayer="all" />}
       >
         <Link
@@ -25,12 +26,39 @@ export function AboutPage() {
           Our Technologies <ArrowRight className="h-4 w-4" />
         </Link>
         <Link
+          to="/telecommunications"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-cyan-200 glass-panel border border-cyan-400/30 hover:border-cyan-300 transition-all"
+        >
+          Telecommunications Division
+        </Link>
+        <Link
           to="/team"
           className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-slate-200 glass-panel hover:border-cyan-400/50 transition-all"
         >
           Executive Leadership
         </Link>
       </PageHero>
+
+      {/* Official Corporate Identity Banner */}
+      <section className="pt-14 pb-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="glass-panel hologram-border rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
+            <BrandLogo size="xl" showText={false} />
+            <div className="text-center sm:text-left space-y-2">
+              <div className="text-xs font-mono uppercase tracking-[0.2em] text-cyan-300">
+                Official Corporate Emblem · Tomorrow&apos;s Technology
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                TechworldQuantumAI
+              </h2>
+              <p className="text-sm text-slate-300 max-w-2xl leading-relaxed">
+                Uniting Quantum Computing hardware simulation and algorithms, Artificial Intelligence agents and
+                QuantumGPT, and next-generation Telecommunications (4G/5G/6G) engineering under one corporate vision.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Company Overview, Vision & Mission */}
       <section className="py-20">

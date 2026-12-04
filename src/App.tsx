@@ -20,6 +20,7 @@ import { NewsPage } from './pages/NewsPage';
 import { CareersPage } from './pages/CareersPage';
 import { ContactPage } from './pages/ContactPage';
 import { AdminPage } from './pages/AdminPage';
+import { TelecommunicationsPage } from './pages/TelecommunicationsPage';
 
 function NotFoundPage() {
   return (
@@ -52,12 +53,17 @@ export function App() {
           {/* Technology Divisions */}
           <Route path="/technologies/quantum-computing" element={<QuantumComputingPage />} />
           <Route path="/technologies/artificial-intelligence" element={<ArtificialIntelligencePage />} />
+          <Route path="/technologies/telecommunications" element={<TelecommunicationsPage />} />
           <Route path="/technologies/hardware-simulation" element={<HardwareSimulationPage />} />
           <Route path="/technologies/quantum-algorithms" element={<QuantumAlgorithmsPage />} />
           <Route path="/technologies/post-quantum-cryptography" element={<PostQuantumCryptoPage />} />
 
+          {/* Major Business Division: Telecommunications */}
+          <Route path="/telecommunications" element={<TelecommunicationsPage />} />
+
           {/* Industry Solutions */}
           <Route path="/solutions" element={<SolutionsOverviewPage />} />
+          <Route path="/solutions/telecommunications" element={<TelecommunicationsPage />} />
           <Route path="/solutions/:slug" element={<IndustryDetailPage />} />
 
           {/* Products */}

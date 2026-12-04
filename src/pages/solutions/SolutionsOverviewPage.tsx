@@ -35,7 +35,7 @@ export function SolutionsOverviewPage() {
             {INDUSTRY_SOLUTIONS.map((ind, idx) => (
               <Reveal key={ind.slug} delay={idx * 0.06}>
                 <Link
-                  to={`/solutions/${ind.slug}`}
+                  to={ind.slug === 'telecommunications' ? '/telecommunications' : `/solutions/${ind.slug}`}
                   className="group h-full glass-panel glass-panel-hover rounded-3xl p-7 flex flex-col justify-between"
                 >
                   <div>

@@ -23,6 +23,7 @@ import {
   Users,
   ArrowUpRight,
 } from 'lucide-react';
+import { BrandLogo } from '../ui/BrandLogo';
 
 interface DropdownLink {
   label: string;
@@ -43,6 +44,12 @@ const TECHNOLOGIES_LINKS: DropdownLink[] = [
     desc: 'Agentic AI, multi-agent systems & Quantum-AI',
     to: '/technologies/artificial-intelligence',
     icon: BrainCircuit,
+  },
+  {
+    label: 'Telecommunications',
+    desc: '4G/5G/6G optimization, tower placement & AI/QAOA networks',
+    to: '/telecommunications',
+    icon: Signal,
   },
   {
     label: 'Hardware Simulation',
@@ -66,6 +73,12 @@ const TECHNOLOGIES_LINKS: DropdownLink[] = [
 
 const SOLUTIONS_LINKS: DropdownLink[] = [
   {
+    label: 'Telecommunications',
+    desc: '4G/5G/6G networks, tower optimization & autonomous AI',
+    to: '/telecommunications',
+    icon: Signal,
+  },
+  {
     label: 'Healthcare & Medical',
     desc: 'VQE drug discovery, molecular simulation & RNA modeling',
     to: '/solutions/healthcare',
@@ -76,12 +89,6 @@ const SOLUTIONS_LINKS: DropdownLink[] = [
     desc: 'QAOA routing, fleet dispatch & Max-Cut optimization',
     to: '/solutions/logistics',
     icon: Truck,
-  },
-  {
-    label: 'Telecommunications',
-    desc: '5G/4G tower optimization & self-healing AI mesh',
-    to: '/solutions/telecommunications',
-    icon: Signal,
   },
   {
     label: 'Financial Services',
@@ -106,7 +113,7 @@ const SOLUTIONS_LINKS: DropdownLink[] = [
 const ECOSYSTEM_LINKS: DropdownLink[] = [
   {
     label: 'Projects',
-    desc: 'Applied R&D engineering across quantum & AI verticals',
+    desc: 'Applied R&D engineering across quantum, AI & telecom',
     to: '/projects',
     icon: FolderKanban,
   },
@@ -172,17 +179,17 @@ export function Navbar() {
       ref={navRef}
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#03060E]/90 backdrop-blur-xl border-b border-slate-800/80 shadow-[0_12px_40px_rgba(0,0,0,0.65)]'
-          : 'bg-gradient-to-b from-[#03060E]/90 via-[#03060E]/60 to-transparent border-b border-transparent'
+          ? 'bg-[#03060E]/92 backdrop-blur-xl border-b border-slate-800/80 shadow-[0_12px_40px_rgba(0,0,0,0.65)]'
+          : 'bg-gradient-to-b from-[#03060E]/95 via-[#03060E]/75 to-transparent border-b border-transparent'
       }`}
     >
       {/* Subtle Top Enterprise Utility Strip */}
-      <div className="hidden lg:block border-b border-slate-800/60 bg-[#040915]/80">
+      <div className="hidden lg:block border-b border-slate-800/60 bg-[#040915]/90">
         <div className="max-w-7xl mx-auto px-6 h-8 flex items-center justify-between text-[11px] text-slate-400">
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
             <span className="tracking-wide uppercase font-medium text-slate-300">
-              Engineering Tomorrow Through Quantum Intelligence
+              Tomorrow&apos;s Technology · Quantum Computing · Artificial Intelligence · Telecommunications
             </span>
           </div>
           <div className="flex items-center gap-5">
@@ -203,33 +210,17 @@ export function Navbar() {
       </div>
 
       {/* Main Sticky Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 lg:h-[70px] flex items-center justify-between gap-4">
-        {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-3 group shrink-0">
-          <div className="relative h-9 w-9 rounded-xl bg-[#070E20] border border-cyan-400/40 flex items-center justify-center shadow-[0_0_20px_rgba(34,211,238,0.2)] group-hover:border-cyan-300 transition-colors">
-            <svg viewBox="0 0 40 40" className="h-6 w-6" aria-hidden="true">
-              <ellipse cx="20" cy="20" rx="14" ry="5.5" transform="rotate(30 20 20)" fill="none" stroke="#22D3EE" strokeWidth="1.6" />
-              <ellipse cx="20" cy="20" rx="14" ry="5.5" transform="rotate(-30 20 20)" fill="none" stroke="#3B82F6" strokeWidth="1.6" />
-              <ellipse cx="20" cy="20" rx="14" ry="5.5" transform="rotate(90 20 20)" fill="none" stroke="#8B5CF6" strokeWidth="1.6" />
-              <circle cx="20" cy="20" r="3.2" fill="#FFFFFF" />
-            </svg>
-          </div>
-          <div className="leading-tight">
-            <span className="font-display font-bold text-base sm:text-lg tracking-tight text-white">
-              Techworld<span className="text-cyan-400">Quantum</span>
-              <span className="text-violet-400">AI</span>
-            </span>
-            <span className="block text-[10px] tracking-[0.2em] uppercase text-slate-400">
-              Quantum &amp; AI Engineering
-            </span>
-          </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 lg:h-[74px] flex items-center justify-between gap-3">
+        {/* Official Company Brand Logo */}
+        <Link to="/" className="group shrink-0" aria-label="TechworldQuantumAI Home">
+          <BrandLogo size="md" showText showTagline />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+        <nav className="hidden xl:flex items-center gap-0.5" aria-label="Primary Navigation">
           <Link
             to="/"
-            className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+            className={`px-2.5 py-2 rounded-lg text-sm font-medium transition-colors ${
               isActive('/') ? 'text-cyan-300 bg-cyan-500/10' : 'text-slate-300 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -237,14 +228,14 @@ export function Navbar() {
           </Link>
           <Link
             to="/about"
-            className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+            className={`px-2.5 py-2 rounded-lg text-sm font-medium transition-colors ${
               isActive('/about') ? 'text-cyan-300 bg-cyan-500/10' : 'text-slate-300 hover:text-white hover:bg-white/5'
             }`}
           >
-            About Us
+            About
           </Link>
 
-          {/* Technologies Dropdown */}
+          {/* Technologies & Solutions Dropdown */}
           <div
             className="relative"
             onMouseEnter={() => setOpenMenu('technologies')}
@@ -254,7 +245,7 @@ export function Navbar() {
               type="button"
               onClick={() => setOpenMenu(openMenu === 'technologies' ? null : 'technologies')}
               aria-expanded={openMenu === 'technologies'}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`flex items-center gap-1 px-2.5 py-2 rounded-lg text-sm font-medium transition-colors ${
                 isActive('/technologies')
                   ? 'text-cyan-300 bg-cyan-500/10'
                   : 'text-slate-300 hover:text-white hover:bg-white/5'
@@ -274,20 +265,20 @@ export function Navbar() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 6, scale: 0.98 }}
                   transition={{ duration: 0.18 }}
-                  className="absolute left-0 top-full pt-2 w-[360px] z-[80]"
+                  className="absolute left-0 top-full pt-2 w-[480px] z-[80]"
                 >
                   <div className="rounded-2xl p-3 bg-[#060D20]/98 backdrop-blur-2xl border border-cyan-500/30 shadow-[0_24px_64px_rgba(0,0,0,0.92)]">
                     <div className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.18em] text-cyan-400">
-                      Core Technology Divisions
+                      Technologies &amp; Core Divisions
                     </div>
-                    <div className="space-y-1 mt-1">
+                    <div className="grid grid-cols-2 gap-1.5 mt-1">
                       {TECHNOLOGIES_LINKS.map((item) => {
                         const Icon = item.icon;
                         return (
                           <Link
                             key={item.to}
                             to={item.to}
-                            className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-cyan-500/10 transition-colors group"
+                            className="flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-cyan-500/10 transition-colors group"
                           >
                             <div className="mt-0.5 h-8 w-8 rounded-lg bg-slate-900/90 border border-slate-700/80 flex items-center justify-center text-cyan-400 group-hover:border-cyan-400/50 shrink-0">
                               <Icon className="h-4 w-4" />
@@ -296,7 +287,7 @@ export function Navbar() {
                               <div className="text-sm font-semibold text-white group-hover:text-cyan-300">
                                 {item.label}
                               </div>
-                              <div className="text-xs text-slate-400 leading-snug">{item.desc}</div>
+                              <div className="text-[11px] text-slate-400 leading-snug">{item.desc}</div>
                             </div>
                           </Link>
                         );
@@ -308,6 +299,19 @@ export function Navbar() {
             </AnimatePresence>
           </div>
 
+          {/* Dedicated Major Business Division Link: Telecommunications */}
+          <Link
+            to="/telecommunications"
+            className={`px-2.5 py-2 rounded-lg text-sm font-semibold transition-colors inline-flex items-center gap-1.5 ${
+              isActive('/telecommunications') || location.pathname === '/solutions/telecommunications'
+                ? 'text-cyan-300 bg-cyan-500/15 border border-cyan-400/30'
+                : 'text-cyan-200 hover:text-white hover:bg-cyan-500/10'
+            }`}
+          >
+            <Signal className="h-3.5 w-3.5 text-cyan-400" />
+            Telecommunications
+          </Link>
+
           {/* Solutions Dropdown */}
           <div
             className="relative"
@@ -318,7 +322,7 @@ export function Navbar() {
               type="button"
               onClick={() => setOpenMenu(openMenu === 'solutions' ? null : 'solutions')}
               aria-expanded={openMenu === 'solutions'}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`flex items-center gap-1 px-2.5 py-2 rounded-lg text-sm font-medium transition-colors ${
                 isActive('/solutions')
                   ? 'text-cyan-300 bg-cyan-500/10'
                   : 'text-slate-300 hover:text-white hover:bg-white/5'
@@ -382,7 +386,7 @@ export function Navbar() {
 
           <Link
             to="/products"
-            className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+            className={`px-2.5 py-2 rounded-lg text-sm font-medium transition-colors ${
               isActive('/products')
                 ? 'text-cyan-300 bg-cyan-500/10'
                 : 'text-slate-300 hover:text-white hover:bg-white/5'
@@ -401,7 +405,7 @@ export function Navbar() {
               type="button"
               onClick={() => setOpenMenu(openMenu === 'work' ? null : 'work')}
               aria-expanded={openMenu === 'work'}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`flex items-center gap-1 px-2.5 py-2 rounded-lg text-sm font-medium transition-colors ${
                 isActive('/projects') ||
                 isActive('/portfolio') ||
                 isActive('/amaravati-quantum-valley') ||
@@ -461,7 +465,7 @@ export function Navbar() {
 
           <Link
             to="/news"
-            className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+            className={`px-2.5 py-2 rounded-lg text-sm font-medium transition-colors ${
               isActive('/news') ? 'text-cyan-300 bg-cyan-500/10' : 'text-slate-300 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -470,21 +474,21 @@ export function Navbar() {
         </nav>
 
         {/* Desktop Right CTA */}
-        <div className="hidden lg:flex items-center gap-3 shrink-0">
+        <div className="hidden xl:flex items-center gap-3 shrink-0">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:brightness-110 shadow-[0_0_25px_rgba(59,130,246,0.35)] transition-all"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:brightness-110 shadow-[0_0_25px_rgba(59,130,246,0.35)] transition-all"
           >
             Contact Us
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* Tablet & Mobile Menu Button */}
         <button
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden p-2 rounded-xl border border-slate-700/80 bg-slate-900/70 text-slate-200 hover:border-cyan-400/50"
+          className="xl:hidden p-2 rounded-xl border border-slate-700/80 bg-slate-900/70 text-slate-200 hover:border-cyan-400/50"
           aria-label="Toggle Navigation Menu"
           aria-expanded={mobileOpen}
         >
@@ -492,7 +496,7 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile & Tablet Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -500,15 +504,33 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
-            className="lg:hidden overflow-hidden border-t border-slate-800 bg-[#040915]/98 backdrop-blur-2xl"
+            className="xl:hidden overflow-hidden border-t border-slate-800 bg-[#040915]/98 backdrop-blur-2xl"
           >
             <div className="min-h-[calc(100vh-64px)] max-h-[calc(100vh-64px)] overflow-y-auto px-5 py-5 space-y-5">
+              {/* Official Logo Header inside Mobile Menu */}
+              <div className="pb-4 border-b border-slate-800/80 flex items-center justify-between">
+                <BrandLogo size="md" showText showTagline />
+                <span className="px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-[10px] font-mono text-cyan-300">
+                  CORPORATE PORTAL
+                </span>
+              </div>
+
               <div className="grid grid-cols-2 gap-2">
                 <Link to="/" className="px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-sm font-medium text-white">
                   Home
                 </Link>
                 <Link to="/about" className="px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-sm font-medium text-white">
                   About Us
+                </Link>
+                <Link
+                  to="/telecommunications"
+                  className="col-span-2 px-3.5 py-2.5 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-sm font-semibold text-cyan-200 flex items-center justify-between"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Signal className="h-4 w-4 text-cyan-400" />
+                    Telecommunications Division
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-cyan-300" />
                 </Link>
                 <Link to="/products" className="px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-sm font-medium text-white">
                   Products
@@ -526,7 +548,7 @@ export function Navbar() {
 
               <div>
                 <div className="text-[11px] font-mono uppercase tracking-wider text-cyan-400 mb-2">
-                  Technologies
+                  Technologies &amp; Divisions
                 </div>
                 <div className="grid grid-cols-1 gap-1.5">
                   {TECHNOLOGIES_LINKS.map((item) => (

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, ArrowRight, CheckCircle2, Youtube, Shield } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/companyData';
 import { submitNewsletter } from '../../lib/firebase';
+import { BrandLogo } from '../ui/BrandLogo';
 
 export function Footer() {
   const [email, setEmail] = useState('');
@@ -32,27 +33,22 @@ export function Footer() {
     <footer className="relative border-t border-slate-800/80 bg-[#02050C] pt-16 pb-10 overflow-hidden">
       <div className="absolute inset-0 quantum-grid-bg opacity-30 pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Top Row: Brand + Newsletter */}
+        {/* Top Row: Official Logo, Tagline & Navigation */}
         <div className="grid lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800/80">
           <div className="lg:col-span-5 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-3">
-              <div className="h-9 w-9 rounded-xl bg-[#070E20] border border-cyan-400/40 flex items-center justify-center">
-                <svg viewBox="0 0 40 40" className="h-6 w-6" aria-hidden="true">
-                  <ellipse cx="20" cy="20" rx="14" ry="5.5" transform="rotate(30 20 20)" fill="none" stroke="#22D3EE" strokeWidth="1.6" />
-                  <ellipse cx="20" cy="20" rx="14" ry="5.5" transform="rotate(-30 20 20)" fill="none" stroke="#3B82F6" strokeWidth="1.6" />
-                  <ellipse cx="20" cy="20" rx="14" ry="5.5" transform="rotate(90 20 20)" fill="none" stroke="#8B5CF6" strokeWidth="1.6" />
-                  <circle cx="20" cy="20" r="3.2" fill="#FFFFFF" />
-                </svg>
-              </div>
-              <span className="font-display font-bold text-xl text-white">
-                Techworld<span className="text-cyan-400">Quantum</span>
-                <span className="text-violet-400">AI</span>
-              </span>
+            <Link to="/" className="inline-block" aria-label="TechworldQuantumAI Home">
+              <BrandLogo size="lg" showText showTagline />
             </Link>
-            <p className="text-sm text-cyan-300/90 font-medium">{COMPANY_INFO.brandMessage}</p>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-500/15 border border-rose-400/30 text-rose-200">
+                Tomorrow&apos;s Technology
+              </span>
+              <span className="text-xs text-cyan-300/90 font-medium">{COMPANY_INFO.brandMessage}</span>
+            </div>
             <p className="text-sm text-slate-400 leading-relaxed max-w-md">
-              Advanced technology and engineering company advancing Quantum Computing, Hardware Simulation (HFSS),
-              Post-Quantum Cryptography, Autonomous AI Agents, and domain-adapted Generative AI solutions.
+              Enterprise technology and engineering company working across Quantum Computing, Artificial Intelligence,
+              Telecommunications (4G/5G/6G &amp; Tower Optimization), HFSS Hardware Simulation, and Post-Quantum
+              Cryptography.
             </p>
             <div className="space-y-2 pt-2 text-sm text-slate-300">
               <a
@@ -85,7 +81,7 @@ export function Footer() {
           <div className="lg:col-span-7 grid sm:grid-cols-3 gap-8">
             <div>
               <h3 className="text-xs font-mono uppercase tracking-[0.18em] text-cyan-400 mb-4">
-                Technologies
+                Technology Divisions
               </h3>
               <ul className="space-y-2.5 text-sm text-slate-400">
                 <li>
@@ -99,13 +95,18 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/telecommunications" className="text-cyan-300 hover:text-cyan-200 font-medium transition-colors">
+                    Telecommunications
+                  </Link>
+                </li>
+                <li>
                   <Link to="/technologies/hardware-simulation" className="hover:text-white transition-colors">
                     Hardware Simulation (HFSS)
                   </Link>
                 </li>
                 <li>
                   <Link to="/technologies/quantum-algorithms" className="hover:text-white transition-colors">
-                    Quantum Algorithms
+                    Advanced Optimization
                   </Link>
                 </li>
                 <li>
@@ -122,6 +123,11 @@ export function Footer() {
               </h3>
               <ul className="space-y-2.5 text-sm text-slate-400">
                 <li>
+                  <Link to="/telecommunications" className="hover:text-white transition-colors">
+                    Telecommunications (4G/5G/6G)
+                  </Link>
+                </li>
+                <li>
                   <Link to="/solutions/healthcare" className="hover:text-white transition-colors">
                     Healthcare &amp; Medical
                   </Link>
@@ -129,11 +135,6 @@ export function Footer() {
                 <li>
                   <Link to="/solutions/logistics" className="hover:text-white transition-colors">
                     Logistics &amp; Supply Chain
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/solutions/telecommunications" className="hover:text-white transition-colors">
-                    Telecommunications (5G/4G)
                   </Link>
                 </li>
                 <li>
@@ -213,10 +214,10 @@ export function Footer() {
         <div className="py-8 border-b border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <h4 className="font-display font-semibold text-white text-base">
-              Quantum &amp; AI Technology Briefings
+              Quantum, AI &amp; Telecommunications Briefings
             </h4>
             <p className="text-xs text-slate-400 mt-1">
-              Receive verified R&amp;D updates, algorithmic insights, and quantum ecosystem developments.
+              Receive verified R&amp;D updates, telecom optimization research, and quantum ecosystem developments.
             </p>
           </div>
           <form onSubmit={handleSubscribe} className="w-full md:w-auto flex flex-col sm:flex-row gap-2.5">
@@ -251,7 +252,7 @@ export function Footer() {
 
         {/* Bottom Copyright & Links */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} TechworldQuantumAI. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} TechworldQuantumAI — Tomorrow&apos;s Technology. All rights reserved.</p>
           <div className="flex items-center gap-5">
             <a
               href={COMPANY_INFO.contact.youtube}
