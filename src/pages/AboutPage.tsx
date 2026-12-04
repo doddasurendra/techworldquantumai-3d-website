@@ -7,7 +7,7 @@ import {
   VERIFIED_TEAM,
 } from '../data/companyData';
 import { QuantumProcessor3D } from '../components/three/QuantumProcessor3D';
-import { BrandLogo } from '../components/ui/BrandLogo';
+import { BrandLogo, BrandName } from '../components/ui/BrandLogo';
 import { CtaBanner, PageHero, Reveal, SectionHeader } from '../components/ui/SectionComponents';
 
 export function AboutPage() {
@@ -48,8 +48,8 @@ export function AboutPage() {
               <div className="text-xs font-mono uppercase tracking-[0.2em] text-cyan-300">
                 Official Corporate Emblem · Tomorrow&apos;s Technology
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
-                TechworldQuantumAI
+              <h2 className="text-3xl sm:text-4xl">
+                <BrandName />
               </h2>
               <p className="text-sm text-slate-300 max-w-2xl leading-relaxed">
                 Uniting Quantum Computing hardware simulation and algorithms, Artificial Intelligence agents and

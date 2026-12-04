@@ -29,7 +29,7 @@ import { DomainVisual3D } from '../components/three/DomainVisual3D';
 import { NeuralNetwork3D } from '../components/three/NeuralNetwork3D';
 import { QuantumProcessor3D } from '../components/three/QuantumProcessor3D';
 import { TelecomMini3D } from '../components/three/Telecom3DExperience';
-import { BrandLogo } from '../components/ui/BrandLogo';
+import { BrandLogo, BrandName } from '../components/ui/BrandLogo';
 import { CtaBanner, Reveal, SectionHeader } from '../components/ui/SectionComponents';
 
 type DivisionKey =
@@ -174,12 +174,12 @@ export function HomePage() {
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-6 min-w-0 max-w-full space-y-5"
             >
-              {/* Official Brand Badge Strip */}
-              <div className="flex flex-wrap items-center gap-3">
-                <BrandLogo size="sm" showText={false} />
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] max-w-full">
-                  <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse shrink-0" />
-                  <span className="leading-snug">Tomorrow&apos;s Technology · {COMPANY_INFO.brandMessage}</span>
+              {/* Official Brand Identity Strip */}
+              <div className="flex flex-wrap items-center gap-3.5">
+                <BrandLogo size="sm" showText showTagline={false} />
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#071629]/90 border border-[#E52435]/35 text-slate-200 text-[11px] font-mono uppercase tracking-[0.14em] max-w-full">
+                  <span className="h-2 w-2 rounded-full bg-[#E52435] animate-pulse shrink-0" />
+                  <span className="leading-snug">Tomorrow&apos;s Technology</span>
                 </div>
               </div>
 
@@ -405,19 +405,25 @@ export function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <Reveal className="lg:col-span-5 space-y-6">
-              <div className="glass-panel rounded-2xl p-5 flex items-center gap-4 border border-cyan-500/20">
+              <div className="glass-panel rounded-2xl p-5 flex items-center gap-4 border border-[#E52435]/25">
                 <BrandLogo size="lg" showText={false} />
                 <div>
-                  <div className="text-xs font-mono uppercase tracking-wider text-cyan-300">
+                  <div className="text-xs font-mono uppercase tracking-wider text-slate-400">
                     Official Corporate Identity
                   </div>
-                  <div className="font-display font-bold text-lg text-white">TechworldQuantumAI</div>
-                  <div className="text-xs text-rose-300 font-medium">Tomorrow&apos;s Technology</div>
+                  <div className="mt-0.5">
+                    <BrandName className="text-xl sm:text-2xl" />
+                  </div>
+                  <div className="text-xs text-slate-300 font-medium mt-0.5">Tomorrow&apos;s Technology</div>
                 </div>
               </div>
 
               <SectionHeader
-                eyebrow="About TechworldQuantumAI"
+                eyebrow={
+                  <span>
+                    About <BrandName className="normal-case tracking-tight" />
+                  </span>
+                }
                 title="Converging Quantum Physics, Enterprise AI & Telecommunications"
                 description={COMPANY_INFO.visionStatement}
               />
@@ -742,7 +748,11 @@ export function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <Reveal>
             <SectionHeader
-              eyebrow="Why TechworldQuantumAI"
+              eyebrow={
+                <span>
+                  Why <BrandName className="normal-case tracking-tight" />
+                </span>
+              }
               title="Rigorous Physics, Production AI & Telecommunications Engineering"
               description="Combining physical-layer quantum modeling, multi-agent AI, and 4G/5G/6G telecom network optimization."
               align="center"

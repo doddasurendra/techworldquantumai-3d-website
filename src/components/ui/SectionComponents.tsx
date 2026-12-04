@@ -41,8 +41,8 @@ export function SectionHeader({
   description,
   align = 'left',
 }: {
-  eyebrow: string;
-  title: string;
+  eyebrow: React.ReactNode;
+  title: React.ReactNode;
   description?: string;
   align?: 'left' | 'center';
 }) {

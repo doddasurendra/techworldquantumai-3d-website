@@ -19,6 +19,7 @@ import {
   isFirebaseConfigured,
   subscribeAuthState,
 } from '../lib/firebase';
+import { BrandName } from '../components/ui/BrandLogo';
 
 type AdminTab = 'inquiries' | 'careerApplications' | 'projects' | 'products' | 'news' | 'team';
 
@@ -123,7 +124,7 @@ export function AdminPage() {
               <ShieldCheck className="h-4 w-4" /> Role-Based Firebase Administration
             </div>
             <h1 className="font-display text-3xl sm:text-4xl font-bold text-white mt-1">
-              TechworldQuantumAI Admin Console
+              <BrandName /> Admin Console
             </h1>
           </div>
           {user && (

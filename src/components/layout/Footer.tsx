@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, ArrowRight, CheckCircle2, Youtube, Shield } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/companyData';
 import { submitNewsletter } from '../../lib/firebase';
-import { BrandLogo } from '../ui/BrandLogo';
+import { BrandLogo, BrandName } from '../ui/BrandLogo';
 
 export function Footer() {
   const [email, setEmail] = useState('');
@@ -252,7 +252,10 @@ export function Footer() {
 
         {/* Bottom Copyright & Links */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} TechworldQuantumAI — Tomorrow&apos;s Technology. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} <BrandName className="text-xs" /> — Tomorrow&apos;s Technology. All rights
+            reserved.
+          </p>
           <div className="flex items-center gap-5">
             <a
               href={COMPANY_INFO.contact.youtube}

@@ -13,7 +13,7 @@ import {
 import { COMPANY_INFO } from '../data/companyData';
 import { submitInquiry, type InquiryType } from '../lib/firebase';
 import { QuantumProcessor3D } from '../components/three/QuantumProcessor3D';
-import { BrandLogo } from '../components/ui/BrandLogo';
+import { BrandLogo, BrandName } from '../components/ui/BrandLogo';
 import { PageHero, Reveal } from '../components/ui/SectionComponents';
 
 const INQUIRY_TYPES: InquiryType[] = [
@@ -109,7 +109,7 @@ export function ContactPage() {
                 <div>
                   <div className="text-xs font-mono uppercase tracking-wider text-cyan-300">Direct Channels</div>
                   <h2 className="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
-                    TechworldQuantumAI Corporate Desk
+                    <BrandName /> Corporate Desk
                   </h2>
                   <p className="text-xs text-slate-400 mt-0.5">Tomorrow&apos;s Technology</p>
                 </div>

@@ -6,11 +6,26 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-obsidian: #03060E;
-  --color-midnight: #070E20;
+  --color-midnight: #071629;
   --color-navy-elevated: #0B1530;
+  --color-brand-red: #E52435;
+  --color-brand-red-hover: #C8172A;
   --color-electric: #3B82F6;
   --color-quantum-cyan: #22D3EE;
   --color-spectral-violet: #8B5CF6;
+}
+
+.brand-wordmark {
+  color: #E52435;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  transition: color 0.2s ease;
+}
+
+.group:hover .brand-wordmark,
+a:hover .brand-wordmark {
+  color: #C8172A;
 }
 
 @layer base {

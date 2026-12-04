@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { Telecom3DExperience, TelecomMini3D } from '../components/three/Telecom3DExperience';
+import { BrandName } from '../components/ui/BrandLogo';
 import { CtaBanner, PageHero, Reveal, SectionHeader } from '../components/ui/SectionComponents';
 
 const TELECOM_PILLARS = [
@@ -311,7 +312,11 @@ export function TelecommunicationsPage() {
           <Reveal>
             <SectionHeader
               eyebrow="Telecommunications Business Solutions"
-              title="How TechworldQuantumAI Supports the Telecom Ecosystem"
+              title={
+                <>
+                  How <BrandName /> Supports the Telecom Ecosystem
+                </>
+              }
               description="Tailored R&D, optimization prototyping, and AI engineering engagements designed for operators, infrastructure providers, public agencies, and 5G/6G researchers."
             />
           </Reveal>

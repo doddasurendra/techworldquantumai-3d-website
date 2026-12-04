@@ -12,6 +12,21 @@ const SIZE_MAP = {
   xl: 'h-24 w-24 sm:h-28 sm:w-28 p-2',
 };
 
+const WORDMARK_SIZE_MAP = {
+  sm: 'text-base sm:text-lg',
+  md: 'text-lg sm:text-xl',
+  lg: 'text-xl sm:text-2xl',
+  xl: 'text-2xl sm:text-3xl',
+};
+
+export function BrandName({ className = '' }: { className?: string }) {
+  return (
+    <span className={`brand-wordmark text-[#E52435] ${className}`}>
+      TechworldQuantumAI
+    </span>
+  );
+}
+
 export function BrandLogo({
   size = 'md',
   showText = true,
@@ -21,7 +36,7 @@ export function BrandLogo({
   return (
     <div className={`inline-flex items-center gap-3 ${className}`}>
       <div
-        className={`${SIZE_MAP[size]} rounded-full bg-white ring-2 ring-cyan-400/45 shadow-[0_0_24px_rgba(34,211,238,0.22)] flex items-center justify-center overflow-hidden shrink-0`}
+        className={`${SIZE_MAP[size]} rounded-full bg-white ring-2 ring-[#E52435]/45 shadow-[0_0_24px_rgba(229,36,53,0.2)] flex items-center justify-center overflow-hidden shrink-0`}
       >
         <img
           src="/assets/techworldquantumai-logo.webp"
@@ -33,9 +48,10 @@ export function BrandLogo({
       </div>
       {showText && (
         <div className="leading-tight min-w-0">
-          <span className="font-display font-bold text-base sm:text-lg tracking-tight text-white block truncate">
-            Techworld<span className="text-cyan-400">Quantum</span>
-            <span className="text-violet-400">AI</span>
+          <span
+            className={`brand-wordmark block truncate text-[#E52435] group-hover:text-[#C8172A] ${WORDMARK_SIZE_MAP[size]}`}
+          >
+            TechworldQuantumAI
           </span>
           {showTagline && (
             <span className="block text-[10px] tracking-[0.18em] uppercase text-slate-300 font-medium truncate">
