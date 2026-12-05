@@ -249,7 +249,7 @@ export function HomePage() {
 
               {/* Commanding Brand Name Wordmark in #E52435 */}
               <div className="space-y-2.5">
-                <h1 className="font-display text-4xl sm:text-5xl xl:text-[58px] font-bold tracking-tight leading-[1.06] break-words">
+                <h1 className="font-display text-[31px] sm:text-5xl xl:text-[58px] font-bold tracking-tight leading-[1.06]">
                   <BrandName className="block" />
                 </h1>
                 <p className="font-display text-xl sm:text-2xl xl:text-[28px] font-semibold text-white leading-snug">
