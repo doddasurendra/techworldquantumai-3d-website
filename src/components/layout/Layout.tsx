@@ -21,7 +21,7 @@ export function Layout() {
         className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 origin-left z-[60]"
       />
       <Navbar />
-      <main className="flex-1 pt-16 lg:pt-[102px]">
+      <main className="flex-1 pt-[72px] lg:pt-[114px]">
         <Outlet />
       </main>
       <Footer />

@@ -46,9 +46,9 @@ export function Footer() {
               <span className="text-xs text-cyan-300/90 font-medium">{COMPANY_INFO.brandMessage}</span>
             </div>
             <p className="text-sm text-slate-400 leading-relaxed max-w-md">
-              Enterprise technology and engineering company working across Quantum Computing, Artificial Intelligence,
-              Telecommunications (4G/5G/6G &amp; Tower Optimization), HFSS Hardware Simulation, and Post-Quantum
-              Cryptography.
+              Diversified enterprise technology and engineering company working across Quantum Computing, Artificial
+              Intelligence, Telecommunications (4G/5G/6G), Automotive Technology, AI Content &amp; Digital Solutions,
+              HFSS Hardware Simulation, and Post-Quantum Cryptography.
             </p>
             <div className="space-y-2 pt-2 text-sm text-slate-300">
               <a
@@ -97,6 +97,16 @@ export function Footer() {
                 <li>
                   <Link to="/telecommunications" className="text-cyan-300 hover:text-cyan-200 font-medium transition-colors">
                     Telecommunications
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/automotive" className="text-cyan-300 hover:text-cyan-200 font-medium transition-colors">
+                    Automotive Technology
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/ai-content-digital" className="text-violet-300 hover:text-violet-200 font-medium transition-colors">
+                    AI Content &amp; Digital Solutions
                   </Link>
                 </li>
                 <li>

@@ -399,13 +399,20 @@ function DigitalCityTelecomScene({
   );
 }
 
-export function TelecomMini3D({ mode = 'hybrid-ai-quantum' }: { mode?: OptimizationMode }) {
+export function TelecomMini3D({
+  mode = 'hybrid-ai-quantum',
+  lazy = false,
+}: {
+  mode?: OptimizationMode;
+  lazy?: boolean;
+}) {
   return (
     <SceneCanvas
       cameraPosition={[3.9, 2.7, 4.3]}
       fov={43}
       className="w-full h-full"
       fallbackLabel="3D Telecommunications Digital City & 4G/5G Tower Network"
+      lazy={lazy}
     >
       <ambientLight intensity={0.55} />
       <pointLight position={[5, 6, 5]} intensity={2.2} color="#38BDF8" />
@@ -415,6 +422,165 @@ export function TelecomMini3D({ mode = 'hybrid-ai-quantum' }: { mode?: Optimizat
         optMode={mode}
         selectedTowerId="T1"
       />
+      <OrbitControls enableZoom={false} enablePan={false} />
+    </SceneCanvas>
+  );
+}
+
+function HeroTelecomTowerAssembly() {
+  const towerRef = useRef<THREE.Group>(null);
+  const waveRefs = useRef<THREE.Mesh[]>([]);
+  const packetRefs = useRef<THREE.Mesh[]>([]);
+
+  const satelliteNodes = useMemo(
+    () => [
+      new THREE.Vector3(1.85, 0.9, 0.85),
+      new THREE.Vector3(-1.85, 0.75, 0.9),
+      new THREE.Vector3(1.5, 0.65, -1.35),
+      new THREE.Vector3(-1.6, 0.8, -1.2),
+    ],
+    []
+  );
+
+  useFrame((state, delta) => {
+    const t = state.clock.elapsedTime;
+    if (towerRef.current) {
+      towerRef.current.rotation.y += delta * 0.34;
+    }
+    waveRefs.current.forEach((mesh, i) => {
+      if (!mesh) return;
+      const phase = (t * 0.65 + i * 0.33) % 1;
+      const scale = 0.45 + phase * 3.1;
+      mesh.scale.set(scale, scale, 1);
+      const mat = mesh.material as THREE.MeshBasicMaterial;
+      mat.opacity = (1 - phase) * 0.85;
+    });
+    packetRefs.current.forEach((mesh, i) => {
+      if (!mesh || !satelliteNodes[i]) return;
+      const top = new THREE.Vector3(0, 1.55, 0);
+      const alpha = (t * 0.75 + i * 0.24) % 1;
+      mesh.position.lerpVectors(top, satelliteNodes[i], alpha);
+    });
+  });
+
+  return (
+    <group ref={towerRef} position={[0, -0.55, 0]}>
+      {/* Network Coverage Base & Translucent Dome */}
+      <mesh position={[0, -0.04, 0]}>
+        <cylinderGeometry args={[2.1, 2.2, 0.08, 48]} />
+        <meshStandardMaterial color="#060D20" metalness={0.8} roughness={0.25} />
+      </mesh>
+      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
+        <torusGeometry args={[2.12, 0.02, 12, 80]} />
+        <meshBasicMaterial color="#22D3EE" transparent opacity={0.75} />
+      </mesh>
+      <mesh position={[0, 0.02, 0]}>
+        <sphereGeometry args={[1.95, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshBasicMaterial color="#22D3EE" transparent opacity={0.08} wireframe />
+      </mesh>
+
+      {/* Main Lattice 5G/6G Telecom Tower Structure */}
+      <mesh position={[0, 0.85, 0]}>
+        <coneGeometry args={[0.42, 1.75, 4]} />
+        <meshStandardMaterial color="#94A3B8" metalness={0.88} roughness={0.22} wireframe />
+      </mesh>
+      <mesh position={[0, 0.85, 0]}>
+        <cylinderGeometry args={[0.06, 0.14, 1.75, 8]} />
+        <meshStandardMaterial color="#0F172A" metalness={0.85} roughness={0.25} />
+      </mesh>
+
+      {/* Stacked Massive MIMO 5G Antenna Arrays */}
+      {[1.18, 1.48].map((y, idx) => (
+        <group key={`mimo-${idx}`} position={[0, y, 0]}>
+          {[0, 1, 2, 3].map((s) => {
+            const a = (s / 4) * Math.PI * 2;
+            return (
+              <mesh
+                key={s}
+                position={[Math.cos(a) * 0.22, 0, Math.sin(a) * 0.22]}
+                rotation={[0, -a, 0]}
+              >
+                <boxGeometry args={[0.06, 0.24, 0.14]} />
+                <meshStandardMaterial
+                  color="#0B1530"
+                  emissive={idx === 0 ? '#3B82F6' : '#22D3EE'}
+                  emissiveIntensity={1.1}
+                />
+              </mesh>
+            );
+          })}
+        </group>
+      ))}
+
+      {/* Top Signal Beacon */}
+      <mesh position={[0, 1.82, 0]}>
+        <sphereGeometry args={[0.11, 20, 20]} />
+        <meshStandardMaterial color="#22D3EE" emissive="#22D3EE" emissiveIntensity={2.2} toneMapped={false} />
+      </mesh>
+
+      {/* 3 Expanding Concentric 5G Signal Waves */}
+      {[0, 1, 2].map((i) => (
+        <mesh
+          key={`hw-${i}`}
+          ref={(el) => {
+            if (el) waveRefs.current[i] = el;
+          }}
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[0, 1.55, 0]}
+        >
+          <ringGeometry args={[0.32, 0.37, 48]} />
+          <meshBasicMaterial color={i % 2 === 0 ? '#22D3EE' : '#8B5CF6'} side={THREE.DoubleSide} transparent opacity={0.75} />
+        </mesh>
+      ))}
+
+      {/* Glowing Communication Connections to Surrounding Edge Nodes */}
+      {satelliteNodes.map((pos, i) => (
+        <group key={`sat-${i}`}>
+          <Line
+            points={[new THREE.Vector3(0, 1.55, 0), pos]}
+            color={i % 2 === 0 ? '#22D3EE' : '#3B82F6'}
+            lineWidth={1.8}
+            transparent
+            opacity={0.75}
+          />
+          <mesh position={pos}>
+            <octahedronGeometry args={[0.11, 0]} />
+            <meshStandardMaterial
+              color={i % 2 === 0 ? '#22D3EE' : '#A78BFA'}
+              emissive={i % 2 === 0 ? '#22D3EE' : '#8B5CF6'}
+              emissiveIntensity={1.5}
+              toneMapped={false}
+            />
+          </mesh>
+          <mesh
+            ref={(el) => {
+              if (el) packetRefs.current[i] = el;
+            }}
+          >
+            <sphereGeometry args={[0.045, 10, 10]} />
+            <meshBasicMaterial color="#FFFFFF" />
+          </mesh>
+        </group>
+      ))}
+
+      <Sparkles count={40} scale={5.2} size={1.6} speed={0.3} opacity={0.5} color="#22D3EE" />
+    </group>
+  );
+}
+
+export function TelecomTowerShowcase3D({ lazy = false }: { lazy?: boolean }) {
+  return (
+    <SceneCanvas
+      cameraPosition={[3.6, 1.85, 3.85]}
+      fov={43}
+      className="w-full h-full"
+      fallbackLabel="3D Rotating 5G Telecommunications Tower with Signal Waves"
+      lazy={lazy}
+    >
+      <ambientLight intensity={0.55} />
+      <pointLight position={[5, 5, 5]} intensity={2.4} color="#38BDF8" />
+      <pointLight position={[-4, 2, -4]} intensity={1.7} color="#8B5CF6" />
+      <HeroTelecomTowerAssembly />
       <OrbitControls enableZoom={false} enablePan={false} />
     </SceneCanvas>
   );

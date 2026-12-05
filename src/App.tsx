@@ -21,6 +21,8 @@ import { CareersPage } from './pages/CareersPage';
 import { ContactPage } from './pages/ContactPage';
 import { AdminPage } from './pages/AdminPage';
 import { TelecommunicationsPage } from './pages/TelecommunicationsPage';
+import { AutomotivePage } from './pages/AutomotivePage';
+import { AIContentDigitalPage } from './pages/AIContentDigitalPage';
 
 function NotFoundPage() {
   return (
@@ -58,8 +60,14 @@ export function App() {
           <Route path="/technologies/quantum-algorithms" element={<QuantumAlgorithmsPage />} />
           <Route path="/technologies/post-quantum-cryptography" element={<PostQuantumCryptoPage />} />
 
-          {/* Major Business Division: Telecommunications */}
+          {/* Major Business Divisions */}
           <Route path="/telecommunications" element={<TelecommunicationsPage />} />
+          <Route path="/automotive" element={<AutomotivePage />} />
+          <Route path="/technologies/automotive" element={<AutomotivePage />} />
+          <Route path="/solutions/automotive" element={<AutomotivePage />} />
+          <Route path="/ai-content-digital" element={<AIContentDigitalPage />} />
+          <Route path="/ai-content" element={<AIContentDigitalPage />} />
+          <Route path="/digital-solutions" element={<AIContentDigitalPage />} />
 
           {/* Industry Solutions */}
           <Route path="/solutions" element={<SolutionsOverviewPage />} />

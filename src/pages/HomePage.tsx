@@ -1,13 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowRight,
   ArrowUpRight,
   BrainCircuit,
+  Car,
   CheckCircle2,
   ChevronDown,
   Cpu,
+  FileEdit,
   Globe2,
   Layers,
   Network,
@@ -24,46 +28,50 @@ import {
   STRATEGIC_OBJECTIVES,
   VERIFIED_PARTNERSHIPS,
 } from '../data/companyData';
-import { QuantumHeroScene } from '../components/three/QuantumHeroScene';
+import { RotatingLogo3D } from '../components/three/RotatingLogo3D';
+import { AutomotiveMini3D } from '../components/three/Automotive3DExperience';
+import { TelecomMini3D, TelecomTowerShowcase3D } from '../components/three/Telecom3DExperience';
 import { DomainVisual3D } from '../components/three/DomainVisual3D';
 import { NeuralNetwork3D } from '../components/three/NeuralNetwork3D';
 import { QuantumProcessor3D } from '../components/three/QuantumProcessor3D';
-import { TelecomMini3D } from '../components/three/Telecom3DExperience';
 import { BrandLogo, BrandName } from '../components/ui/BrandLogo';
 import { CtaBanner, Reveal, SectionHeader } from '../components/ui/SectionComponents';
+
+gsap.registerPlugin(ScrollTrigger);
 
 type DivisionKey =
   | 'quantum'
   | 'ai'
   | 'telecom'
+  | 'automotive'
+  | 'ai-content'
+  | 'digital-tech'
   | 'optimization'
   | 'hardware'
   | 'cryptography';
 
-interface MainDivision {
+interface BusinessDivision {
   key: DivisionKey;
   number: string;
   title: string;
   subtitle: string;
   description: string;
-  highlights: string[];
+  services: string[];
   to: string;
-  ctaLabel: string;
   icon: React.ComponentType<{ className?: string }>;
-  accent: 'cyan' | 'violet' | 'blue';
+  accent: 'cyan' | 'violet' | 'blue' | 'red';
 }
 
-const SIX_MAIN_DIVISIONS: MainDivision[] = [
+const NINE_BUSINESS_DIVISIONS: BusinessDivision[] = [
   {
     key: 'quantum',
     number: '01',
     title: 'Quantum Computing',
     subtitle: 'Superconducting QPU Architectures & Applied R&D',
     description:
-      'Hybrid quantum-classical architectures, superconducting processor engineering, and applied quantum computing research across healthcare, finance, energy, and telecom.',
-    highlights: ['Hybrid QPU & Classical Workflows', 'IBM Qiskit Simulation Pipelines', 'Foundational & Variational Algorithms'],
+      'Hybrid quantum-classical architectures, superconducting processor engineering, and applied quantum research across enterprise verticals.',
+    services: ['Hybrid QPU & Classical Workflows', 'IBM Qiskit Simulation Pipelines', 'Foundational & Variational Algorithms'],
     to: '/technologies/quantum-computing',
-    ctaLabel: 'Explore Quantum Computing',
     icon: Cpu,
     accent: 'cyan',
   },
@@ -73,10 +81,9 @@ const SIX_MAIN_DIVISIONS: MainDivision[] = [
     title: 'Artificial Intelligence',
     subtitle: 'Autonomous Agents, Multi-Agent Systems & QuantumGPT',
     description:
-      'Domain-adapted generative AI (QuantumGPT RAG) and autonomous multi-agent frameworks accelerating enterprise automation and hybrid quantum solvers.',
-    highlights: ['Autonomous QAOA/QUBO AI Agents', 'QuantumGPT Technical RAG', 'Enterprise QA & HR Automation'],
+      'Domain-adapted generative AI (QuantumGPT RAG) and autonomous multi-agent frameworks enhancing enterprise operations and quantum solvers.',
+    services: ['Autonomous QAOA/QUBO AI Agents', 'QuantumGPT Technical RAG', 'Enterprise QA & HR Automation'],
     to: '/technologies/artificial-intelligence',
-    ctaLabel: 'Explore Artificial Intelligence',
     icon: BrainCircuit,
     accent: 'violet',
   },
@@ -86,69 +93,130 @@ const SIX_MAIN_DIVISIONS: MainDivision[] = [
     title: 'Telecommunications',
     subtitle: '4G/5G/6G Network & Telecom Tower Optimization',
     description:
-      'Dedicated telecommunications engineering uniting 4G/5G network optimization, tower placement analysis, AI network monitoring, and QUBO/QAOA optimization research.',
-    highlights: ['4G, 5G & 5G-Advanced / 6G Research', 'Tower Location & Coverage Planning', 'AI Monitoring & QUBO/QAOA Research'],
+      'Dedicated telecommunications engineering uniting 4G/5G optimization, tower placement analysis, AI monitoring, and QUBO/QAOA research.',
+    services: ['4G, 5G & 5G-Advanced / 6G Research', 'Tower Location & Coverage Analysis', 'AI Fault Detection & QUBO Networks'],
     to: '/telecommunications',
-    ctaLabel: 'Explore Telecommunications',
     icon: Signal,
     accent: 'cyan',
   },
   {
-    key: 'optimization',
+    key: 'automotive',
     number: '04',
-    title: 'Advanced Optimization',
-    subtitle: 'QAOA, QUBO, VQE, Grover & Max-Cut Modeling',
+    title: 'Automotive Technology',
+    subtitle: 'EV Digital Twins, AI Diagnostics & Smart Mobility',
     description:
-      'Translating NP-hard routing, cellular capacity, molecular energy, and portfolio allocation problems into mathematical QUBO and variational quantum circuits.',
-    highlights: ['QUBO & Ising Formulations', 'Max-Cut & QAOA Graph Solvers', 'Interactive Algorithm Simulators'],
-    to: '/technologies/quantum-algorithms',
-    ctaLabel: 'Explore Advanced Optimization',
-    icon: Network,
+      'AI-powered vehicle diagnostics, predictive maintenance, EV battery performance analytics, automotive digital twins, and QUBO mobility optimization.',
+    services: ['AI Vehicle Diagnostics & Maintenance', 'Automotive Digital Twins & EV Analytics', 'QUBO Routing & Battery Material R&D'],
+    to: '/automotive',
+    icon: Car,
+    accent: 'red',
+  },
+  {
+    key: 'ai-content',
+    number: '05',
+    title: 'AI Content Writing',
+    subtitle: 'Enterprise Content Generation & Editorial Automation',
+    description:
+      'AI-powered corporate website copywriting, technical documentation, SEO content generation, multilingual publishing, and multi-agent editorial workflows.',
+    services: ['Website & Technical Documentation', 'SEO, Blog & Multilingual Content', '8-Stage Human-Approved AI Workflow'],
+    to: '/ai-content-digital#ai-content-writing',
+    icon: FileEdit,
+    accent: 'violet',
+  },
+  {
+    key: 'digital-tech',
+    number: '06',
+    title: 'Digital Technology Solutions',
+    subtitle: 'AI Marketing, Web Engineering & Business Automation',
+    description:
+      'Enterprise AI website development, SEO & marketing automation, intelligent chatbots, lead generation, CMS engineering, and business analytics.',
+    services: ['AI Website & CMS Development', 'AI Chatbots & Lead Generation', 'SEO, Marketing & Business Automation'],
+    to: '/ai-content-digital#ai-digital-solutions',
+    icon: Layers,
     accent: 'blue',
   },
   {
+    key: 'optimization',
+    number: '07',
+    title: 'Advanced Optimization',
+    subtitle: 'QAOA, QUBO, VQE, Grover & Max-Cut Modeling',
+    description:
+      'Translating NP-hard routing, cellular capacity, manufacturing scheduling, and portfolio allocation into mathematical QUBO and variational quantum circuits.',
+    services: ['QUBO & Ising Formulations', 'Max-Cut & QAOA Graph Solvers', 'Interactive Algorithm Simulators'],
+    to: '/technologies/quantum-algorithms',
+    icon: Network,
+    accent: 'cyan',
+  },
+  {
     key: 'hardware',
-    number: '05',
+    number: '08',
     title: 'Hardware Simulation',
     subtitle: 'Electromagnetic & HFSS Chip-Level Modeling',
     description:
-      'High-Frequency Structure Simulation (HFSS) and 3D electromagnetic cavity analysis modeling superconducting resonators, crosstalk, and chip-level fidelity.',
-    highlights: ['HFSS 3D Cavity Eigenmodes', 'Superconducting Crosstalk Analysis', 'Cryogenic Control Interface Studies'],
+      'High-Frequency Structure Simulation (HFSS) and 3D electromagnetic cavity analysis modeling superconducting resonators, crosstalk, and chip fidelity.',
+    services: ['HFSS 3D Cavity Eigenmodes', 'Superconducting Crosstalk Analysis', 'Cryogenic Control Interface Studies'],
     to: '/technologies/hardware-simulation',
-    ctaLabel: 'Explore Hardware Simulation',
     icon: Radio,
     accent: 'blue',
   },
   {
     key: 'cryptography',
-    number: '06',
+    number: '09',
     title: 'Post-Quantum Cryptography',
     subtitle: 'Quantum-Safe Security & QKD Protocol Research',
     description:
       'Preparing enterprise networks, satellite backhaul, and government infrastructure with quantum-resistant encryption, BB84/B92/E91 protocols, and AI defense.',
-    highlights: ['Post-Quantum Cryptographic Schemes', 'BB84 / B92 / E91 QKD Modeling', 'Satellite & Telecom Channel Hardening'],
+    services: ['Post-Quantum Cryptographic Schemes', 'BB84 / B92 / E91 QKD Modeling', 'Satellite & Telecom Channel Hardening'],
     to: '/technologies/post-quantum-cryptography',
-    ctaLabel: 'Explore Post-Quantum Security',
     icon: ShieldCheck,
     accent: 'violet',
   },
 ];
 
 export function HomePage() {
-  const [selectedDivision, setSelectedDivision] = useState<MainDivision>(SIX_MAIN_DIVISIONS[0]);
-  const [selectedIndustry, setSelectedIndustry] = useState(INDUSTRY_SOLUTIONS[2]); // Start highlighting Telecom/Industries cleanly
+  const [selectedDivision, setSelectedDivision] = useState<BusinessDivision>(NINE_BUSINESS_DIVISIONS[0]);
+  const [selectedIndustry, setSelectedIndustry] = useState(INDUSTRY_SOLUTIONS[2]);
+  const trioSectionRef = useRef<HTMLDivElement>(null);
 
   const featuredProducts = PRODUCTS.filter((p) => p.featured);
   const featuredProjects = PROJECTS.filter((p) => p.featured).slice(0, 6);
+
+  // Scroll-triggered GSAP stagger reveal for the 3 Major 3D Objects
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !trioSectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.trio-3d-card', {
+        y: 34,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.14,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: trioSectionRef.current,
+          start: 'top 82%',
+          once: true,
+        },
+      });
+    }, trioSectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const renderDivisionVisual = (key: DivisionKey) => {
     switch (key) {
       case 'quantum':
         return <QuantumProcessor3D activeLayer="all" />;
       case 'ai':
+      case 'ai-content':
+      case 'digital-tech':
         return <NeuralNetwork3D />;
       case 'telecom':
         return <TelecomMini3D mode="hybrid-ai-quantum" />;
+      case 'automotive':
+        return <AutomotiveMini3D />;
       case 'optimization':
         return <DomainVisual3D mode="routing" />;
       case 'hardware':
@@ -160,54 +228,53 @@ export function HomePage() {
 
   return (
     <div className="relative">
-      {/* 1. IMMERSIVE 3D HERO SECTION */}
-      <section className="relative min-h-[calc(100vh-102px)] flex items-center overflow-hidden border-b border-slate-800/80">
+      {/* 1. IMMERSIVE HERO WITH LARGE RED BRAND INTRODUCTION + 3D ROTATING OFFICIAL LOGO */}
+      <section className="relative min-h-[calc(100vh-114px)] flex items-center overflow-hidden border-b border-slate-800/80">
         <div className="absolute inset-0 quantum-radial-glow pointer-events-none" />
         <div className="absolute inset-0 quantum-grid-bg opacity-45 pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 w-full relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-14 w-full relative z-10">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            {/* Hero Typography, Official Emblem & CTAs */}
+            {/* Large Brand Introduction in Official Brand Red (#E52435) */}
             <motion.div
-              initial={{ opacity: 0, y: 26 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-6 min-w-0 max-w-full space-y-5"
             >
-              {/* Official Brand Identity Strip */}
-              <div className="flex flex-wrap items-center gap-3.5">
-                <BrandLogo size="sm" showText showTagline={false} />
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#071629]/90 border border-[#E52435]/35 text-slate-200 text-[11px] font-mono uppercase tracking-[0.14em] max-w-full">
-                  <span className="h-2 w-2 rounded-full bg-[#E52435] animate-pulse shrink-0" />
-                  <span className="leading-snug">Tomorrow&apos;s Technology</span>
-                </div>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#071629]/90 border border-[#E52435]/40 text-slate-200 text-[11px] font-mono uppercase tracking-[0.16em] max-w-full">
+                <span className="h-2 w-2 rounded-full bg-[#E52435] animate-pulse shrink-0" />
+                <span>Tomorrow&apos;s Technology · Enterprise Technology Group</span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-5xl xl:text-[52px] font-bold tracking-tight leading-[1.1] text-white break-words">
-                Engineering the Next Era of{' '}
-                <span className="text-quantum-gradient">
-                  Quantum Computing, AI &amp; Telecommunications
-                </span>
-              </h1>
+              {/* Commanding Brand Name Wordmark in #E52435 */}
+              <div className="space-y-2.5">
+                <h1 className="font-display text-4xl sm:text-5xl xl:text-[58px] font-bold tracking-tight leading-[1.06] break-words">
+                  <BrandName className="block" />
+                </h1>
+                <p className="font-display text-xl sm:text-2xl xl:text-[28px] font-semibold text-white leading-snug">
+                  &ldquo;{COMPANY_INFO.brandMessage}&rdquo;
+                </p>
+              </div>
 
               <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
-                {COMPANY_INFO.heroSubheading} Advancing enterprise Quantum Computing, Autonomous AI Agents,
-                and 4G/5G/6G Telecommunications Optimization.
+                A diversified enterprise technology and engineering company uniting Quantum Computing,
+                Artificial Intelligence, Telecommunications, Automotive Technology, and AI-powered Digital Solutions.
               </p>
 
-              {/* Core Pillars Strip */}
+              {/* Diversified Enterprise Verticals Pills */}
               <div className="flex flex-wrap gap-2 pt-1">
                 {[
                   'Quantum Computing',
                   'Artificial Intelligence',
-                  'Telecommunications (4G/5G/6G)',
-                  'HFSS Hardware Simulation',
-                  'QAOA & QUBO Optimization',
+                  'Telecommunications',
+                  'Automotive Technology',
+                  'AI Content & Digital Solutions',
                   'Post-Quantum Cryptography',
                 ].map((pill) => (
                   <span
                     key={pill}
-                    className="px-3 py-1 rounded-lg text-xs font-medium bg-slate-900/85 border border-slate-700/80 text-slate-300"
+                    className="px-3 py-1 rounded-lg text-xs font-medium bg-slate-900/85 border border-slate-700/80 text-slate-200"
                   >
                     {pill}
                   </span>
@@ -216,54 +283,54 @@ export function HomePage() {
 
               {/* Primary Enterprise CTAs */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Link
-                  to="/technologies/quantum-computing"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:brightness-110 shadow-[0_0_32px_rgba(34,211,238,0.3)] transition-all"
+                <a
+                  href="#business-divisions"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#E52435] to-[#C8172A] hover:brightness-110 shadow-[0_0_28px_rgba(229,36,53,0.35)] transition-all"
                 >
-                  Explore Our Technologies
+                  Explore 9 Divisions
                   <ArrowRight className="h-4 w-4" />
+                </a>
+                <Link
+                  to="/automotive"
+                  className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl text-sm font-semibold text-cyan-200 glass-panel border border-cyan-400/35 hover:border-cyan-300 transition-all"
+                >
+                  <Car className="h-4 w-4 text-cyan-400" />
+                  Automotive 3D
                 </Link>
                 <Link
                   to="/telecommunications"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-cyan-200 glass-panel border border-cyan-400/35 hover:border-cyan-300 transition-all"
+                  className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl text-sm font-semibold text-cyan-200 glass-panel border border-cyan-400/35 hover:border-cyan-300 transition-all"
                 >
                   <Signal className="h-4 w-4 text-cyan-400" />
-                  Telecommunications
-                </Link>
-                <Link
-                  to="/collaborations"
-                  className="inline-flex items-center gap-1.5 px-4 py-3.5 rounded-xl text-sm font-semibold text-slate-200 hover:text-cyan-200 transition-colors"
-                >
-                  Partner With Us
-                  <ArrowUpRight className="h-4 w-4" />
+                  Telecom 3D
                 </Link>
               </div>
             </motion.div>
 
-            {/* Interactive 3D Quantum Processor + AI Neural Scene */}
+            {/* OBJECT 1 IN HERO: 3D ROTATING OFFICIAL TECHWORLDQUANTUMAI LOGO */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.85, delay: 0.15 }}
-              className="lg:col-span-6 min-w-0 max-w-full relative h-[340px] sm:h-[460px] lg:h-[540px]"
+              className="lg:col-span-6 min-w-0 max-w-full relative h-[350px] sm:h-[460px] lg:h-[520px]"
             >
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-cyan-500/10 via-transparent to-violet-600/15 blur-2xl pointer-events-none" />
+              <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-[#E52435]/15 via-transparent to-cyan-500/15 blur-2xl pointer-events-none" />
               <div className="relative w-full h-full rounded-3xl glass-panel hologram-border overflow-hidden">
-                <QuantumHeroScene />
+                <RotatingLogo3D />
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-                  <div className="px-3 py-1.5 rounded-lg bg-[#03060E]/75 backdrop-blur-md border border-cyan-500/30 text-[11px] font-mono text-cyan-300">
-                    QPU // AI + TELECOM ENGINE
+                  <div className="px-3 py-1.5 rounded-lg bg-[#03060E]/80 backdrop-blur-md border border-[#E52435]/40 text-[11px] font-mono text-white">
+                    OFFICIAL 3D EMBLEM // 360° ROTATION
                   </div>
-                  <div className="px-3 py-1.5 rounded-lg bg-[#03060E]/75 backdrop-blur-md border border-violet-500/30 text-[11px] font-mono text-violet-300">
-                    INTERACTIVE 3D VIEW
+                  <div className="px-3 py-1.5 rounded-lg bg-[#03060E]/80 backdrop-blur-md border border-cyan-500/30 text-[11px] font-mono text-cyan-300">
+                    INTERACTIVE 3D
                   </div>
                 </div>
                 <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-                  <div className="px-3 py-1.5 rounded-lg bg-[#03060E]/80 backdrop-blur-md border border-slate-700/80 text-[11px] text-slate-300">
-                    Move cursor to inspect quantum-neural field
+                  <div className="px-3 py-1.5 rounded-lg bg-[#03060E]/85 backdrop-blur-md border border-slate-700/80 text-[11px] text-slate-300">
+                    Drag or move cursor to inspect 3D brand medallion
                   </div>
-                  <div className="px-3 py-1.5 rounded-lg bg-[#03060E]/80 backdrop-blur-md border border-slate-700/80 text-[11px] font-mono text-cyan-300">
-                    QUANTUM · AI · 5G/6G TELECOM
+                  <div className="px-3 py-1.5 rounded-lg bg-[#03060E]/85 backdrop-blur-md border border-slate-700/80 text-[11px] font-mono text-cyan-300">
+                    QUANTUM · AI · TELECOM · AUTO
                   </div>
                 </div>
               </div>
@@ -273,8 +340,8 @@ export function HomePage() {
 
         {/* Scroll Transition Cue */}
         <a
-          href="#main-technology-divisions"
-          aria-label="Scroll to main technology divisions"
+          href="#three-3d-objects"
+          aria-label="Scroll to 3D flagship objects showcase"
           className="hidden sm:flex flex-col items-center gap-1.5 absolute bottom-5 left-1/2 -translate-x-1/2 text-slate-400 hover:text-cyan-300 transition-colors z-20"
         >
           <span className="text-[10px] font-mono uppercase tracking-[0.22em]">Scroll</span>
@@ -282,130 +349,245 @@ export function HomePage() {
         </a>
       </section>
 
-      {/* 2. SIX MAIN TECHNOLOGY DIVISIONS WITH DISTINCTIVE 3D VISUALIZATIONS */}
-      <section id="main-technology-divisions" className="py-20 lg:py-28 border-b border-slate-800/80 bg-[#050A18]/85 relative">
+      {/* 2. THREE MAJOR 3D ROTATING OBJECTS SHOWCASE (LOGO + EV CAR + 5G TELECOM TOWER) */}
+      <section
+        id="three-3d-objects"
+        ref={trioSectionRef}
+        className="py-20 lg:py-28 border-b border-slate-800/80 bg-[#050A18]/85 relative overflow-hidden"
+      >
         <div className="absolute inset-0 quantum-grid-bg opacity-35 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 space-y-12">
           <Reveal>
             <SectionHeader
-              eyebrow="Six Core Technology Divisions"
-              title="Quantum Computing, Artificial Intelligence, Telecommunications & Beyond"
-              description="Explore each of TechworldQuantumAI’s six flagship engineering divisions—each backed by its own interactive 3D visualization and dedicated division architecture."
+              eyebrow="Interactive 3D Flagship Composition"
+              title={
+                <>
+                  <BrandName /> 3D Brand, Automotive &amp; Telecommunications Showcase
+                </>
+              }
+              description="Rotate and explore our three signature 3D interactive models—the floating official TechworldQuantumAI emblem, our futuristic Electric Vehicle Digital Twin, and our animated 5G Telecommunications Tower."
               align="center"
             />
           </Reveal>
 
-          {/* Interactive 6-Division 3D Stage */}
-          <div className="grid lg:grid-cols-12 gap-7 items-stretch">
-            {/* 6 Division Selector Cards */}
-            <div className="lg:col-span-6 grid sm:grid-cols-2 gap-3.5">
-              {SIX_MAIN_DIVISIONS.map((div) => {
-                const Icon = div.icon;
-                const active = selectedDivision.key === div.key;
-                return (
-                  <button
-                    key={div.key}
-                    type="button"
-                    onClick={() => setSelectedDivision(div)}
-                    className={`text-left p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-3 ${
-                      active
-                        ? 'glass-panel border-cyan-400/60 shadow-[0_0_28px_rgba(34,211,238,0.18)]'
-                        : 'bg-slate-900/50 border-slate-800/80 hover:border-slate-700'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <div
-                          className={`h-9 w-9 rounded-xl border flex items-center justify-center ${
-                            div.accent === 'cyan'
-                              ? 'text-cyan-400 border-cyan-400/30 bg-cyan-500/10'
-                              : div.accent === 'violet'
-                              ? 'text-violet-400 border-violet-400/30 bg-violet-500/10'
-                              : 'text-blue-400 border-blue-400/30 bg-blue-500/10'
-                          }`}
-                        >
-                          <Icon className="h-4 w-4" />
-                        </div>
-                        <span className="font-mono text-[11px] text-slate-400">DIV {div.number}</span>
-                      </div>
-                      <h3 className={`font-display font-bold text-base ${active ? 'text-cyan-300' : 'text-white'}`}>
-                        {div.title}
-                      </h3>
-                      <p className="mt-1.5 text-xs text-slate-400 leading-relaxed line-clamp-2">
-                        {div.subtitle}
-                      </p>
-                    </div>
-                    <div className="flex items-center justify-between text-[11px] font-mono">
-                      <span className={active ? 'text-cyan-300' : 'text-slate-500'}>
-                        {active ? '3D Active' : 'View 3D Model'}
-                      </span>
-                      <ArrowRight
-                        className={`h-3.5 w-3.5 transition-transform ${
-                          active ? 'text-cyan-400 translate-x-0.5' : 'text-slate-600'
-                        }`}
-                      />
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Live Distinctive 3D Visualization Panel for Active Division */}
-            <div className="lg:col-span-6 glass-panel hologram-border rounded-3xl overflow-hidden flex flex-col">
-              <div className="relative h-[300px] sm:h-[340px] bg-[#040814] border-b border-slate-800/80">
-                {renderDivisionVisual(selectedDivision.key)}
-                <div className="absolute top-4 left-4 px-3 py-1.5 rounded-lg bg-[#03060E]/85 border border-cyan-500/30 text-[11px] font-mono text-cyan-300">
-                  DIVISION {selectedDivision.number} // {selectedDivision.title.toUpperCase()}
-                </div>
-                <div className="absolute bottom-3 right-4 px-2.5 py-1 rounded-lg bg-[#03060E]/85 border border-slate-700 text-[11px] text-slate-300">
-                  Drag to orbit 3D model
+          <div className="grid lg:grid-cols-3 gap-6">
+            {/* Object 1: TechworldQuantumAI Official Logo */}
+            <div className="trio-3d-card glass-panel hologram-border rounded-3xl overflow-hidden flex flex-col">
+              <div className="relative h-[280px] sm:h-[310px] bg-[#040814] border-b border-slate-800/80">
+                <RotatingLogo3D lazy compact />
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#03060E]/85 border border-[#E52435]/40 text-[10px] font-mono text-white">
+                  OBJECT 01 // OFFICIAL BRAND LOGO
                 </div>
               </div>
+              <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <h3 className="font-display text-xl font-bold">
+                    <BrandName />
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Floating 3D medallion rendering our original official corporate emblem with smooth 360°
+                    rotation, holographic quantum rings, and interactive lighting.
+                  </p>
+                </div>
+                <Link
+                  to="/about"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 hover:text-cyan-200"
+                >
+                  Corporate Identity <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
 
-              <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
-                <div className="space-y-3">
-                  <div className="text-xs font-mono uppercase tracking-wider text-cyan-300">
-                    {selectedDivision.subtitle}
-                  </div>
-                  <h3 className="font-display text-2xl font-bold text-white">{selectedDivision.title}</h3>
-                  <p className="text-sm text-slate-300 leading-relaxed">{selectedDivision.description}</p>
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {selectedDivision.highlights.map((h) => (
-                      <span
-                        key={h}
-                        className="px-2.5 py-1 rounded-lg text-xs font-mono bg-blue-500/10 border border-blue-400/25 text-blue-200"
-                      >
-                        {h}
-                      </span>
-                    ))}
-                  </div>
+            {/* Object 2: Futuristic 3D Electric Vehicle */}
+            <div className="trio-3d-card glass-panel hologram-border rounded-3xl overflow-hidden flex flex-col">
+              <div className="relative h-[280px] sm:h-[310px] bg-[#040814] border-b border-slate-800/80">
+                <AutomotiveMini3D lazy />
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#03060E]/85 border border-cyan-500/30 text-[10px] font-mono text-cyan-300">
+                  OBJECT 02 // AUTOMOTIVE EV TWIN
                 </div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <Link
-                    to={selectedDivision.to}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:brightness-110 transition-all"
-                  >
-                    {selectedDivision.ctaLabel} <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <Link
-                    to={`/contact?type=enterprise&topic=${encodeURIComponent(selectedDivision.title)}`}
-                    className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-200 border border-slate-700 bg-slate-900/70 hover:border-cyan-400/50 transition-all"
-                  >
-                    Request Consultation
-                  </Link>
+              </div>
+              <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <h3 className="font-display text-xl font-bold text-white">
+                    Futuristic Electric Vehicle
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Rotating 3D EV digital twin with animated LED headlights, LiDAR dome, skateboard battery
+                    analytics, and connected V2X telemetry streams.
+                  </p>
                 </div>
+                <Link
+                  to="/automotive"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 hover:text-cyan-200"
+                >
+                  Explore Automotive Division <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Object 3: Detailed 3D Telecommunications Tower */}
+            <div className="trio-3d-card glass-panel hologram-border rounded-3xl overflow-hidden flex flex-col">
+              <div className="relative h-[280px] sm:h-[310px] bg-[#040814] border-b border-slate-800/80">
+                <TelecomTowerShowcase3D lazy />
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#03060E]/85 border border-cyan-500/30 text-[10px] font-mono text-cyan-300">
+                  OBJECT 03 // 5G TELECOM TOWER
+                </div>
+              </div>
+              <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <h3 className="font-display text-xl font-bold text-white">
+                    5G Telecommunications Tower
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Rotating 3D 5G/6G MIMO tower with expanding RF wireless signal waves, coverage dome, and
+                    glowing multi-node communication links.
+                  </p>
+                </div>
+                <Link
+                  to="/telecommunications"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 hover:text-cyan-200"
+                >
+                  Explore Telecommunications <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. COMPANY INTRODUCTION WITH OFFICIAL LOGO — VISION & STRATEGIC OBJECTIVES */}
-      <section id="company-introduction" className="py-20 lg:py-28 relative">
+      {/* 3. ALL 9 HOMEPAGE BUSINESS DIVISIONS WITH DEDICATED 3D STAGE */}
+      <section id="business-divisions" className="py-20 lg:py-28 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+          <Reveal>
+            <SectionHeader
+              eyebrow="Nine Diversified Business Domains"
+              title="Enterprise Engineering Across Quantum, AI, Telecom, Automotive & Digital"
+              description="Select any of our nine business divisions to inspect its dedicated 3D visualization, core capabilities, and detail page."
+              align="center"
+            />
+          </Reveal>
+
+          {/* Interactive 3D Division Spotlight Panel */}
+          <div className="glass-panel hologram-border rounded-3xl overflow-hidden grid lg:grid-cols-12">
+            <div className="lg:col-span-6 relative h-[320px] sm:h-[380px] lg:h-[420px] bg-[#040814] border-b lg:border-b-0 lg:border-r border-slate-800/80">
+              {renderDivisionVisual(selectedDivision.key)}
+              <div className="absolute top-4 left-4 px-3 py-1.5 rounded-lg bg-[#03060E]/85 border border-cyan-500/30 text-[11px] font-mono text-cyan-300">
+                DOMAIN {selectedDivision.number} // {selectedDivision.title.toUpperCase()}
+              </div>
+              <div className="absolute bottom-3 right-4 px-2.5 py-1 rounded-lg bg-[#03060E]/85 border border-slate-700 text-[11px] text-slate-300">
+                Drag 3D scene to inspect
+              </div>
+            </div>
+            <div className="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="text-xs font-mono uppercase tracking-wider text-cyan-300">
+                  Division {selectedDivision.number} · {selectedDivision.subtitle}
+                </div>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                  {selectedDivision.title}
+                </h3>
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                  {selectedDivision.description}
+                </p>
+                <ul className="space-y-2.5 pt-2">
+                  {selectedDivision.services.map((srv) => (
+                    <li key={srv} className="flex items-start gap-2.5 text-sm text-slate-200">
+                      <CheckCircle2 className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
+                      <span>{srv}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Link
+                  to={selectedDivision.to}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:brightness-110 transition-all"
+                >
+                  Explore More <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  to={`/contact?type=enterprise&topic=${encodeURIComponent(selectedDivision.title)}`}
+                  className="px-4 py-3 rounded-xl text-xs font-semibold text-slate-200 border border-slate-700 bg-slate-900/70 hover:border-cyan-400/50 transition-all"
+                >
+                  Inquire About {selectedDivision.title}
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* 9-Card Complete Domain Directory */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {NINE_BUSINESS_DIVISIONS.map((div) => {
+              const Icon = div.icon;
+              const active = selectedDivision.key === div.key;
+              return (
+                <div
+                  key={div.key}
+                  onClick={() => setSelectedDivision(div)}
+                  className={`rounded-2xl p-6 border transition-all cursor-pointer flex flex-col justify-between gap-4 ${
+                    active
+                      ? 'glass-panel border-cyan-400/60 shadow-[0_0_28px_rgba(34,211,238,0.16)]'
+                      : 'glass-panel glass-panel-hover border-slate-800/80'
+                  }`}
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div
+                        className={`h-10 w-10 rounded-xl border flex items-center justify-center ${
+                          div.accent === 'red'
+                            ? 'text-[#E52435] border-[#E52435]/40 bg-[#E52435]/10'
+                            : div.accent === 'cyan'
+                            ? 'text-cyan-400 border-cyan-400/30 bg-cyan-500/10'
+                            : div.accent === 'violet'
+                            ? 'text-violet-400 border-violet-400/30 bg-violet-500/10'
+                            : 'text-blue-400 border-blue-400/30 bg-blue-500/10'
+                        }`}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <span className="font-mono text-[11px] text-slate-400">
+                        {active ? '3D ACTIVE' : `0${div.number.slice(-1)}`}
+                      </span>
+                    </div>
+                    <h3 className={`font-display text-lg font-bold ${active ? 'text-cyan-300' : 'text-white'}`}>
+                      {div.title}
+                    </h3>
+                    <p className="text-xs text-slate-400 leading-relaxed">{div.description}</p>
+                    <ul className="space-y-1.5 pt-1">
+                      {div.services.map((s) => (
+                        <li key={s} className="text-[11px] text-slate-300 flex items-center gap-1.5">
+                          <span className="h-1 w-1 rounded-full bg-cyan-400 shrink-0" />
+                          <span className="truncate">{s}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between">
+                    <span className="text-[11px] font-mono text-slate-400">
+                      {active ? 'Viewing 3D above' : 'Click card for 3D'}
+                    </span>
+                    <Link
+                      to={div.to}
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-300 hover:text-cyan-200"
+                    >
+                      Explore More <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. COMPANY INTRODUCTION & STRATEGIC OBJECTIVES */}
+      <section id="company-introduction" className="py-20 lg:py-28 border-y border-slate-800/80 bg-[#050A18]/80 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <Reveal className="lg:col-span-5 space-y-6">
-              <div className="glass-panel rounded-2xl p-5 flex items-center gap-4 border border-[#E52435]/25">
+              <div className="glass-panel rounded-2xl p-5 flex items-center gap-4 border border-[#E52435]/30">
                 <BrandLogo size="lg" showText={false} />
                 <div>
                   <div className="text-xs font-mono uppercase tracking-wider text-slate-400">
@@ -424,20 +606,10 @@ export function HomePage() {
                     About <BrandName className="normal-case tracking-tight" />
                   </span>
                 }
-                title="Converging Quantum Physics, Enterprise AI & Telecommunications"
+                title="Converging Quantum Physics, AI, Telecommunications & Automotive"
                 description={COMPANY_INFO.visionStatement}
               />
 
-              <div className="glass-panel rounded-2xl p-6 space-y-3 border-l-2 border-l-cyan-400">
-                <div className="text-xs font-mono uppercase tracking-wider text-cyan-300">
-                  Tri-Pillar Engineering Focus
-                </div>
-                <p className="text-sm text-slate-300 leading-relaxed">
-                  TechworldQuantumAI integrates Quantum Computing, Artificial Intelligence, and Telecommunications
-                  engineering—advancing HFSS hardware simulation, 4G/5G/6G tower and network optimization, QuantumGPT,
-                  and autonomous multi-agent systems.
-                </p>
-              </div>
               <Link
                 to="/about"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200 transition-colors"
@@ -477,60 +649,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. TELECOMMUNICATIONS MAJOR DIVISION SPOTLIGHT */}
-      <section className="py-20 border-y border-slate-800/80 bg-[#050A18]/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="glass-panel hologram-border rounded-3xl p-7 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-mono uppercase tracking-[0.16em]">
-                <Signal className="h-3.5 w-3.5" /> Major Business Division
-              </div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
-                Telecommunications: 4G/5G/6G, Tower Optimization &amp; AI/Quantum Networks
-              </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Dedicated R&amp;D and engineering for telecom operators, ISPs, infrastructure providers, government
-                telecom agencies, and 5G/6G researchers—combining interactive 3D network modeling, AI monitoring,
-                and QUBO/QAOA combinatorial optimization.
-              </p>
-              <div className="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-200">
-                {[
-                  '4G, 5G & 5G-Advanced / 6G Research',
-                  'Telecom Tower Placement & Coverage',
-                  'AI Fault Detection & Traffic Prediction',
-                  'QUBO & QAOA Resource Optimization',
-                ].map((pt) => (
-                  <div key={pt} className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-cyan-400 shrink-0" />
-                    <span>{pt}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <Link
-                  to="/telecommunications"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:brightness-110 transition-all"
-                >
-                  Explore Telecom Solutions <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  to="/contact?type=enterprise&topic=Network%20Optimization%20Project"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-slate-200 border border-slate-700 bg-slate-900/70 hover:border-cyan-400/50 transition-all"
-                >
-                  Discuss a Network Optimization Project
-                </Link>
-              </div>
-            </div>
-            <div className="lg:col-span-5 h-[300px] sm:h-[340px] rounded-2xl overflow-hidden border border-cyan-500/25 bg-[#040814] relative">
-              <TelecomMini3D mode="hybrid-ai-quantum" />
-              <div className="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-[#03060E]/85 border border-cyan-500/30 text-[11px] font-mono text-cyan-300">
-                3D DIGITAL CITY 5G NETWORK
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 5. INTERACTIVE 3D INDUSTRIES SHOWCASE */}
       <section className="py-20 lg:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -539,7 +657,7 @@ export function HomePage() {
               <SectionHeader
                 eyebrow="Industry Applications"
                 title="Transforming Mission-Critical Industries"
-                description="Applied quantum optimization, telecommunications intelligence, post-quantum cryptography, and autonomous AI systems."
+                description="Applied quantum optimization, telecommunications intelligence, automotive digital twins, post-quantum cryptography, and autonomous AI."
               />
               <Link
                 to="/solutions"
@@ -585,7 +703,7 @@ export function HomePage() {
             <div className="lg:col-span-7 glass-panel rounded-3xl overflow-hidden border border-cyan-500/20 flex flex-col">
               <div className="h-[290px] sm:h-[330px] relative border-b border-slate-800/80 bg-[#040814]">
                 {selectedIndustry.slug === 'telecommunications' ? (
-                  <TelecomMini3D mode="hybrid-ai-quantum" />
+                  <TelecomMini3D mode="hybrid-ai-quantum" lazy />
                 ) : selectedIndustry.visualType === 'processor' ? (
                   <QuantumProcessor3D activeLayer="all" />
                 ) : selectedIndustry.visualType === 'neural' ? (
@@ -700,7 +818,7 @@ export function HomePage() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <SectionHeader
                   eyebrow="Research & Engineering Portfolio"
-                  title="Applied Quantum, AI & Telecom Projects"
+                  title="Applied Quantum, AI, Telecom & Energy Projects"
                   description="Explore verified initiatives spanning HFSS simulation, 5G telecom tower optimization, VQE drug discovery, QAOA logistics, and deterministic avionics AI."
                 />
                 <Link
@@ -753,8 +871,8 @@ export function HomePage() {
                   Why <BrandName className="normal-case tracking-tight" />
                 </span>
               }
-              title="Rigorous Physics, Production AI & Telecommunications Engineering"
-              description="Combining physical-layer quantum modeling, multi-agent AI, and 4G/5G/6G telecom network optimization."
+              title="Diversified Enterprise Technology Powered by Quantum & AI"
+              description="Combining physical-layer quantum modeling, multi-agent AI, 4G/5G/6G telecom optimization, automotive digital twins, and AI digital services."
               align="center"
             />
           </Reveal>
@@ -768,8 +886,8 @@ export function HomePage() {
               },
               {
                 icon: Signal,
-                title: 'Telecommunications Engineering',
-                desc: 'Dedicated focus on 4G/5G/6G optimization, tower placement analysis, AI network monitoring, and quantum-inspired capacity planning.',
+                title: 'Telecom & Automotive Engineering',
+                desc: 'Dedicated focus on 4G/5G/6G tower optimization, EV battery analytics, predictive diagnostics, and interactive 3D digital twins.',
               },
               {
                 icon: Layers,

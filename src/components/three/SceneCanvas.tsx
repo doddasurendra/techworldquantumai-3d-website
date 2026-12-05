@@ -1,4 +1,4 @@
-import React, { Component, Suspense, useEffect, useState } from 'react';
+import React, { Component, Suspense, useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 
 interface ErrorBoundaryState {
@@ -66,6 +66,7 @@ interface SceneCanvasProps {
   fov?: number;
   className?: string;
   fallbackLabel?: string;
+  lazy?: boolean;
 }
 
 export function SceneCanvas({
@@ -74,9 +75,13 @@ export function SceneCanvas({
   fov = 45,
   className = 'w-full h-full',
   fallbackLabel,
+  lazy = false,
 }: SceneCanvasProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [webglReady, setWebglReady] = useState<boolean>(true);
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
+  const [isMobile, setIsMobile] = useState<boolean>(false);
+  const [inView, setInView] = useState<boolean>(!lazy);
 
   useEffect(() => {
     setWebglReady(detectWebGLSupport());
@@ -84,28 +89,54 @@ export function SceneCanvas({
     setReducedMotion(mq.matches);
     const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
+
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+
+    return () => {
+      mq.removeEventListener('change', onChange);
+      window.removeEventListener('resize', checkMobile);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!lazy || !containerRef.current) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+        }
+      },
+      { rootMargin: '180px' }
+    );
+    obs.observe(containerRef.current);
+    return () => obs.disconnect();
+  }, [lazy]);
 
   if (!webglReady || reducedMotion) {
     return (
-      <div className={className}>
+      <div ref={containerRef} className={`${className} max-w-full overflow-hidden`}>
         <StaticQuantumFallback label={fallbackLabel} />
       </div>
     );
   }
 
   return (
-    <div className={`${className} max-w-full overflow-hidden`}>
-      <ThreeErrorBoundary fallback={<StaticQuantumFallback label={fallbackLabel} />}>
-        <Canvas
-          dpr={[1, 1.5]}
-          camera={{ position: cameraPosition, fov, near: 0.1, far: 100 }}
-          gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-        >
-          <Suspense fallback={null}>{children}</Suspense>
-        </Canvas>
-      </ThreeErrorBoundary>
+    <div ref={containerRef} className={`${className} max-w-full overflow-hidden`}>
+      {!inView ? (
+        <StaticQuantumFallback label={fallbackLabel} />
+      ) : (
+        <ThreeErrorBoundary fallback={<StaticQuantumFallback label={fallbackLabel} />}>
+          <Canvas
+            dpr={isMobile ? [1, 1.2] : [1, 1.5]}
+            camera={{ position: cameraPosition, fov, near: 0.1, far: 100 }}
+            gl={{ antialias: !isMobile, alpha: true, powerPreference: 'high-performance' }}
+          >
+            <Suspense fallback={null}>{children}</Suspense>
+          </Canvas>
+        </ThreeErrorBoundary>
+      )}
     </div>
   );
 }
